@@ -59,15 +59,18 @@ def build_notification_headers(
 
     approve_body = f"approve:{prompt_id}"
     deny_body = f"deny:{prompt_id}"
+    # NB: HTTP headers must be ASCII. No emojis in the Actions value — httpx
+    # will raise UnicodeEncodeError. The ``Tags`` header below decorates the
+    # notification body itself, which is UTF-8.
     # "clear=true" dismisses the notification once the button is pressed.
     actions = (
-        f"http, ✅ Allow, {response_url}, method=POST, body={approve_body}, clear=true; "
-        f"http, ❌ Deny, {response_url}, method=POST, body={deny_body}, clear=true"
+        f"http, Allow, {response_url}, method=POST, body={approve_body}, clear=true; "
+        f"http, Deny, {response_url}, method=POST, body={deny_body}, clear=true"
     )
     headers = {
         "Title": "Claude permission request",
         "Priority": "high",
-        "Tags": "lock",
+        "Tags": "warning",
         "Actions": actions,
     }
     return body, headers

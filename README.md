@@ -139,8 +139,8 @@ Content-Type: text/plain
 Title: Claude permission request
 Priority: high
 Tags: lock
-Actions: http, ✅ Allow, https://ntfy.sh/<response-topic>, method=POST, body=approve:abc123, clear=true;
-         http, ❌ Deny,  https://ntfy.sh/<response-topic>, method=POST, body=deny:abc123,    clear=true
+Actions: http, Allow, https://ntfy.sh/<response-topic>, method=POST, body=approve:abc123, clear=true;
+         http, Deny,  https://ntfy.sh/<response-topic>, method=POST, body=deny:abc123,    clear=true
 
 Bash: rm -rf /tmp/foo
 ```
