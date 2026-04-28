@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iwatch-buddy"
+version = "0.1.0"
+description = "Mirror Claude Code PermissionRequest hooks to Apple Watch via ntfy.sh push notifications."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "haochen2115" }]
+keywords = ["claude", "claude-code", "ntfy", "apple-watch", "anthropic", "permission", "hook"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "httpx>=0.24",
+  "click>=8.1",
+  "tomli-w>=1.0",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7",
+  "pytest-asyncio>=0.23",
+  "pytest-timeout>=2",
+]
+
+[project.scripts]
+iwatch-buddy = "iwatch_buddy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/haochen2115/iwatch-buddy"
+Repository = "https://github.com/haochen2115/iwatch-buddy"
+Reference = "https://github.com/haochen2115/cli-buddy"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iwatch_buddy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra -q"
+timeout = 30
